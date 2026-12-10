@@ -72,8 +72,10 @@
       "incluidoNaAssinatura": true,
       "precoAssinatura": null,
       "precoAvulso": 24.9,
-      "imagem": "/images/o-que-fica-depois-da-chuva.png",
-      "ativo": true
+      "imagem": "/images/oque-fica-depois-da-chuva.jpg",
+      "ativo": true,
+      "descricaoCurta": "Uma travessia por dentro e por fora, em que cada passo recomeça depois da tempestade. Clara Azevedo escreve um romance sobre perdas, recomeços e a coragem de seguir em frente.",
+      "descricaoLonga": "O que fica depois da chuva acompanha um caminhante que deixa a rotina para trás e enfrenta uma estrada de montanha em busca de respostas. Entre paisagens enevoadas e encontros inesperados, o livro fala sobre luto, esperança e a forma como o tempo reorganiza o que sentimos."
     },
     {
       "id": 2,
@@ -84,8 +86,10 @@
       "incluidoNaAssinatura": false,
       "precoAssinatura": null,
       "precoAvulso": 32.9,
-      "imagem": "/images/a-casa-das-mares.png",
-      "ativo": true
+      "imagem": "/images/a-casa-das-mares.jpg",
+      "ativo": true,
+      "descricaoCurta": "Uma história sobre pertencimento, memória e o silêncio que resta entre as paredes. Helena Duarte constrói um romance contemporâneo que acompanha a busca por um lugar próprio e a forma como o passado continua presente nas pequenas rotinas do cotidiano.",
+      "descricaoLonga": "A casa das marés é uma narrativa que acompanha a busca por um lugar próprio, a reconstrução de memórias e a forma como o silêncio pode se tornar um personagem central da história. O livro explora a relação entre o mar, a cidade e a intimidade, criando um clima contemporâneo e reflexivo."
     },
     {
       "id": 3,
@@ -96,8 +100,10 @@
       "incluidoNaAssinatura": true,
       "precoAssinatura": null,
       "precoAvulso": 19.9,
-      "imagem": "/images/pequeno-atlas-do-silencio.png",
-      "ativo": true
+      "imagem": "/images/o-pequeno-atlas-do-silencio.jpg",
+      "ativo": true,
+      "descricaoCurta": "Poemas que mapeiam os lugares onde a palavra desaparece. Rafael Nascimento transforma o silêncio em território para ser explorado, um verso de cada vez.",
+      "descricaoLonga": "Pequeno atlas do silêncio reúne poemas curtos organizados como as páginas de um mapa: costas, montanhas, mares e fronteiras de uma geografia íntima. É uma leitura para fazer devagar, voltando aos mesmos versos em momentos diferentes."
     },
     {
       "id": 4,
@@ -108,8 +114,10 @@
       "incluidoNaAssinatura": true,
       "precoAssinatura": null,
       "precoAvulso": 22.9,
-      "imagem": "/images/a-cidade-que-dorme-em-mim.png",
-      "ativo": true
+      "imagem": "/images/a-cidade-que-dorme-em-mim.jpg",
+      "ativo": true,
+      "descricaoCurta": "Contos sobre quem carrega uma cidade inteira por dentro. Beatriz Monteiro retrata a vida urbana à noite, entre luzes acesas, solidão e vontade de pertencer.",
+      "descricaoLonga": "A cidade que dorme em mim reúne histórias que se passam depois que o expediente acaba e as ruas esvaziam. Os personagens atravessam madrugadas, janelas iluminadas e lembranças que insistem em voltar, num retrato sensível da vida nas grandes cidades."
     },
     {
       "id": 5,
@@ -120,11 +128,10 @@
       "incluidoNaAssinatura": false,
       "precoAssinatura": null,
       "precoAvulso": 29.9,
-      "imagem": "/images/onde-o-tempo-cria-raizes.png",
-      "ativo": true
-    },
-    {
-      "id": 6
+      "imagem": "/images/onde-o-tempo-cria-raizes.jpg",
+      "ativo": true,
+      "descricaoCurta": "Uma fantasia em que o tempo tem raízes, engrenagens e memória. Lucas Moreira cria um mundo onde cada segundo deixado para trás volta a crescer.",
+      "descricaoLonga": "Em Onde o tempo cria raízes, uma floresta antiga guarda relógios, ampulhetas e segredos de quem tentou parar o tempo. Entre criaturas luminosas e mapas que mudam de lugar, a história convida a pensar no que escolhemos deixar crescer."
     }
   ],
   "avaliacoes": [

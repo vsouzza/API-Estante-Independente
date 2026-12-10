@@ -2,7 +2,6 @@
   "name": "bolos-do-jacquin-api",
   "version": "1.0.0",
   "private": true,
-  "description": "API de prática para o front-end Bolos do Jacquin",
   "scripts": {
     "dev": "node server.js",
     "start": "npm run dev",
