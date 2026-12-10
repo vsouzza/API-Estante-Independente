@@ -1,0 +1,159 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nome": "Anthony",
+      "email": "Anthony@gmail.com",
+      "password": "$2a$10$aqx4./G7mHliJ61DvPIOp.bmvjm7Sf7yWOuQm2hWEAXyd1KLWZY6G"
+    },
+    {
+      "id": 2,
+      "nome": "Vinicius",
+      "email": "Vinicius@gmail.com",
+      "password": "$2b$10$R80MiUv08.HnREa10dpWUOzKn7djpV69TTxYhGKRqQ/O9FM6qxJQW"
+    },
+    {
+      "id": 3,
+      "nome": "Emilli",
+      "email": "Emilli@gmail.com",
+      "password": "$2b$10$r5K9I0sE8noZjbioIehGMOJlGGBwRS1s3uYm62v7j9tN5hC2SLP2a"
+    },
+    {
+      "id": 4,
+      "nome": "Beatriz",
+      "email": "Beatriz@gmail.com",
+      "password": "$2b$10$OtLRAHfxsEBcH1uwremZYeZwikZqibWDQX7pMz70cRBMHMhei9.yq"
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nome": "Romance",
+      "identificador": "romance"
+    },
+    {
+      "id": 2,
+      "nome": "Ficção contemporânea",
+      "identificador": "ficcao-contemporanea"
+    },
+    {
+      "id": 3,
+      "nome": "Fantasia",
+      "identificador": "fantasia"
+    },
+    {
+      "id": 4,
+      "nome": "Mistério",
+      "identificador": "misterio"
+    },
+    {
+      "id": 5,
+      "nome": "Poesia",
+      "identificador": "poesia"
+    },
+    {
+      "id": 6,
+      "nome": "Contos",
+      "identificador": "contos"
+    },
+    {
+      "id": 7,
+      "nome": "Não ficção",
+      "identificador": "nao-ficcao"
+    }
+  ],
+  "produtos": [
+    {
+      "id": 1,
+      "titulo": "O que fica depois da chuva",
+      "autor": "Clara Azevedo",
+      "generoId": 1,
+      "nota": 4.9,
+      "incluidoNaAssinatura": true,
+      "precoAssinatura": null,
+      "precoAvulso": 24.9,
+      "imagem": "/images/o-que-fica-depois-da-chuva.png",
+      "ativo": true
+    },
+    {
+      "id": 2,
+      "titulo": "A casa das marés",
+      "autor": "Helena Duarte",
+      "generoId": 2,
+      "nota": 4.9,
+      "incluidoNaAssinatura": false,
+      "precoAssinatura": null,
+      "precoAvulso": 32.9,
+      "imagem": "/images/a-casa-das-mares.png",
+      "ativo": true
+    },
+    {
+      "id": 3,
+      "titulo": "Pequeno atlas do silêncio",
+      "autor": "Rafael Nascimento",
+      "generoId": 5,
+      "nota": 4.9,
+      "incluidoNaAssinatura": true,
+      "precoAssinatura": null,
+      "precoAvulso": 19.9,
+      "imagem": "/images/pequeno-atlas-do-silencio.png",
+      "ativo": true
+    },
+    {
+      "id": 4,
+      "titulo": "A cidade que dorme em mim",
+      "autor": "Beatriz Monteiro",
+      "generoId": 6,
+      "nota": 4.7,
+      "incluidoNaAssinatura": true,
+      "precoAssinatura": null,
+      "precoAvulso": 22.9,
+      "imagem": "/images/a-cidade-que-dorme-em-mim.png",
+      "ativo": true
+    },
+    {
+      "id": 5,
+      "titulo": "Onde o tempo cria raízes",
+      "autor": "Lucas Moreira",
+      "generoId": 3,
+      "nota": 4.8,
+      "incluidoNaAssinatura": false,
+      "precoAssinatura": null,
+      "precoAvulso": 29.9,
+      "imagem": "/images/onde-o-tempo-cria-raizes.png",
+      "ativo": true
+    },
+    {
+      "id": 6
+    }
+  ],
+  "avaliacoes": [
+    {
+      "id": 1,
+      "livroId": 2,
+      "userId": 1,
+      "nomeAutor": "Anthony",
+      "nota": 9.5,
+      "comentario": "A ambientação é incrível, dá vontade de morar na casa das marés.",
+      "criadoEm": "2026-11-08T14:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "livroId": 1,
+      "userId": 3,
+      "nomeAutor": "Emilli",
+      "nota": 10,
+      "comentario": "Chorei no final. Texto muito sensível e bem escrito.",
+      "criadoEm": "2026-11-07T16:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "livroId": 5,
+      "userId": 4,
+      "nomeAutor": "Beatriz",
+      "nota": 9.6,
+      "comentario": "Fantasia muito original, com uma construção de mundo sólida.",
+      "criadoEm": "2026-11-06T12:00:00.000Z"
+    }
+  ]
+}
