@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'db.seed.json'), 'utf8'));
-for (const name of ['users', 'categorias', 'produtos', 'avaliacoes']) {
+for (const name of ['users', 'categorias', 'produtos', 'avaliacoes', 'favoritos']) {
   assert.ok(Array.isArray(data[name]), `${name} deve ser uma lista`);
   const ids = data[name].map((item) => item.id);
   assert.equal(ids.length, new Set(ids).size, `IDs duplicados em ${name}`);
@@ -21,22 +21,22 @@ function verificarImagem(imagem) {
 
 for (const user of data.users) {
   assert.ok(user.nome && user.email && /^\$2[aby]\$/.test(user.password), `Usuário ${user.id} inválido`);
+  assert.ok(['leitor', 'autor'].includes(user.perfil), `Perfil inválido no usuário ${user.id}`);
 }
 for (const categoria of data.categorias) {
   assert.ok(categoria.nome && categoria.identificador, `Categoria ${categoria.id} inválida`);
-  if (categoria.imagem) verificarImagem(categoria.imagem);
 }
 for (const produto of data.produtos) {
-  assert.ok(produto.nome && produto.descricaoCurta && produto.descricaoLonga, `Produto ${produto.id} sem descrição`);
-  assert.ok(Number.isFinite(produto.precoPorKg) && produto.precoPorKg >= 0, `Preço inválido no produto ${produto.id}`);
+  assert.ok(produto.titulo && produto.autor, `Produto ${produto.id} sem título ou autor`);
+  assert.ok(produto.descricaoCurta && produto.descricaoLonga, `Produto ${produto.id} sem descrição`);
+  assert.ok(categoriaIds.has(produto.generoId), `Gênero ${produto.generoId} ausente no produto ${produto.id}`);
+  assert.ok(Number.isFinite(produto.precoAvulso) && produto.precoAvulso >= 0, `Preço inválido no produto ${produto.id}`);
+  assert.ok(Number.isFinite(produto.nota) && produto.nota >= 0 && produto.nota <= 10, `Nota inválida no produto ${produto.id}`);
   assert.equal(typeof produto.ativo, 'boolean', `Status inválido no produto ${produto.id}`);
   verificarImagem(produto.imagem);
-  assert.ok(Array.isArray(produto.categoriaIds) && produto.categoriaIds.length > 0, `Produto ${produto.id} sem categorias`);
-  assert.equal(produto.categoriaIds.length, new Set(produto.categoriaIds).size, `Categorias duplicadas no produto ${produto.id}`);
-  for (const id of produto.categoriaIds) assert.ok(categoriaIds.has(id), `Categoria ${id} ausente`);
 }
 for (const avaliacao of data.avaliacoes) {
-  assert.ok(produtoIds.has(avaliacao.produtoId), `Produto ${avaliacao.produtoId} ausente`);
+  assert.ok(produtoIds.has(avaliacao.livroId), `Livro ${avaliacao.livroId} ausente`);
   assert.ok(userIds.has(avaliacao.userId), `Usuário ${avaliacao.userId} ausente`);
   assert.ok(avaliacao.nomeAutor && avaliacao.comentario && !Number.isNaN(Date.parse(avaliacao.criadoEm)), `Avaliação ${avaliacao.id} incompleta`);
   assert.ok(Number.isFinite(avaliacao.nota) && avaliacao.nota >= 0 && avaliacao.nota <= 10, `Nota inválida na avaliação ${avaliacao.id}`);

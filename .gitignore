@@ -1,3 +1,4 @@
 node_modules/
 *.log
+public/images/books/uploads/
 public/images/products/uploads/

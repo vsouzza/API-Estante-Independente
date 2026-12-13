@@ -1,0 +1,171 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nome": "Anthony",
+      "email": "Anthony@gmail.com",
+      "password": "$2a$10$aqx4./G7mHliJ61DvPIOp.bmvjm7Sf7yWOuQm2hWEAXyd1KLWZY6G",
+      "perfil": "leitor"
+    },
+    {
+      "id": 2,
+      "nome": "Vinicius",
+      "email": "Vinicius@gmail.com",
+      "password": "$2a$10$9.ntrcoJ5Lc5tY2OKsRub.PztK4tfQu9KIlziwupRg9J803Gd6.6y",
+      "perfil": "autor"
+    },
+    {
+      "id": 3,
+      "nome": "Emilli",
+      "email": "Emilli@gmail.com",
+      "password": "$2b$10$r5K9I0sE8noZjbioIehGMOJlGGBwRS1s3uYm62v7j9tN5hC2SLP2a",
+      "perfil": "leitor"
+    },
+    {
+      "id": 4,
+      "nome": "Beatriz",
+      "email": "Beatriz@gmail.com",
+      "password": "$2b$10$OtLRAHfxsEBcH1uwremZYeZwikZqibWDQX7pMz70cRBMHMhei9.yq",
+      "perfil": "leitor"
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nome": "Romance",
+      "identificador": "romance"
+    },
+    {
+      "id": 2,
+      "nome": "Ficção contemporânea",
+      "identificador": "ficcao-contemporanea"
+    },
+    {
+      "id": 3,
+      "nome": "Fantasia",
+      "identificador": "fantasia"
+    },
+    {
+      "id": 4,
+      "nome": "Mistério",
+      "identificador": "misterio"
+    },
+    {
+      "id": 5,
+      "nome": "Poesia",
+      "identificador": "poesia"
+    },
+    {
+      "id": 6,
+      "nome": "Contos",
+      "identificador": "contos"
+    },
+    {
+      "id": 7,
+      "nome": "Não ficção",
+      "identificador": "nao-ficcao"
+    },
+    {
+      "id": 8,
+      "nome": "Suspense",
+      "identificador": "suspense"
+    }
+  ],
+  "produtos": [
+    {
+      "id": 1,
+      "titulo": "O que fica depois da chuva",
+      "autor": "Lucas Mendes",
+      "generoId": 1,
+      "nota": 4.7,
+      "precoAvulso": 24.5,
+      "imagem": "/images/oque-fica-depois-da-chuva.jpg",
+      "ativo": true,
+      "descricaoCurta": "Uma travessia por dentro e por fora, em que cada passo recomeça depois da tempestade. Clara Azevedo escreve um romance sobre perdas, recomeços e a coragem de seguir em frente.",
+      "descricaoLonga": "O que fica depois da chuva acompanha um caminhante que deixa a rotina para trás e enfrenta uma estrada de montanha em busca de respostas. Entre paisagens enevoadas e encontros inesperados, o livro fala sobre luto, esperança e a forma como o tempo reorganiza o que sentimos.",
+      "autorId": 2
+    },
+    {
+      "id": 2,
+      "titulo": "A casa das marés",
+      "autor": "Teresa Vasconcelos",
+      "generoId": 2,
+      "nota": 5,
+      "precoAvulso": 32.9,
+      "imagem": "/images/a-casa-das-mares.jpg",
+      "ativo": true,
+      "descricaoCurta": "Uma história sobre pertencimento, memória e o silêncio que resta entre as paredes. Helena Duarte constrói um romance contemporâneo que acompanha a busca por um lugar próprio e a forma como o passado continua presente nas pequenas rotinas do cotidiano.",
+      "descricaoLonga": "A casa das marés é uma narrativa que acompanha a busca por um lugar próprio, a reconstrução de memórias e a forma como o silêncio pode se tornar um personagem central da história. O livro explora a relação entre o mar, a cidade e a intimidade, criando um clima contemporâneo e reflexivo.",
+      "autorId": 2
+    },
+    {
+      "id": 3,
+      "titulo": "Pequeno atlas do silêncio",
+      "autor": "Alice Reis",
+      "generoId": 5,
+      "nota": 4.3,
+      "precoAvulso": 19.9,
+      "imagem": "/images/o-pequeno-atlas-do-silencio.jpg",
+      "ativo": true,
+      "descricaoCurta": "Poemas que mapeiam os lugares onde a palavra desaparece. Rafael Nascimento transforma o silêncio em território para ser explorado, um verso de cada vez.",
+      "descricaoLonga": "Pequeno atlas do silêncio reúne poemas curtos organizados como as páginas de um mapa: costas, montanhas, mares e fronteiras de uma geografia íntima. É uma leitura para fazer devagar, voltando aos mesmos versos em momentos diferentes.",
+      "autorId": 2
+    },
+    {
+      "id": 4,
+      "titulo": "A cidade que dorme em mim",
+      "autor": "Maria Helena Souza",
+      "generoId": 6,
+      "nota": 4.8,
+      "precoAvulso": 22.9,
+      "imagem": "/images/a-cidade-que-dorme-em-mim.jpg",
+      "ativo": true,
+      "descricaoCurta": "Contos sobre quem carrega uma cidade inteira por dentro. Beatriz Monteiro retrata a vida urbana à noite, entre luzes acesas, solidão e vontade de pertencer.",
+      "descricaoLonga": "A cidade que dorme em mim reúne histórias que se passam depois que o expediente acaba e as ruas esvaziam. Os personagens atravessam madrugadas, janelas iluminadas e lembranças que insistem em voltar, num retrato sensível da vida nas grandes cidades.",
+      "autorId": 2
+    },
+    {
+      "id": 5,
+      "titulo": "Onde o tempo cria raízes",
+      "autor": "Gabriel de Alcântara",
+      "generoId": 3,
+      "nota": 4.8,
+      "precoAvulso": 29.9,
+      "imagem": "/images/onde-o-tempo-cria-raizes.jpg",
+      "ativo": true,
+      "descricaoCurta": "Uma fantasia em que o tempo tem raízes, engrenagens e memória. Lucas Moreira cria um mundo onde cada segundo deixado para trás volta a crescer.",
+      "descricaoLonga": "Em Onde o tempo cria raízes, uma floresta antiga guarda relógios, ampulhetas e segredos de quem tentou parar o tempo. Entre criaturas luminosas e mapas que mudam de lugar, a história convida a pensar no que escolhemos deixar crescer.",
+      "autorId": 2
+    }
+  ],
+  "avaliacoes": [
+    {
+      "id": 1,
+      "livroId": 2,
+      "userId": 1,
+      "nomeAutor": "Anthony",
+      "nota": 9.5,
+      "comentario": "A ambientação é incrível, dá vontade de morar na casa das marés.",
+      "criadoEm": "2026-11-08T14:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "livroId": 1,
+      "userId": 3,
+      "nomeAutor": "Emilli",
+      "nota": 10,
+      "comentario": "Chorei no final. Texto muito sensível e bem escrito.",
+      "criadoEm": "2026-11-07T16:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "livroId": 5,
+      "userId": 4,
+      "nomeAutor": "Beatriz",
+      "nota": 9.6,
+      "comentario": "Fantasia muito original, com uma construção de mundo sólida.",
+      "criadoEm": "2026-11-06T12:00:00.000Z"
+    }
+  ],
+  "favoritos": []
+}

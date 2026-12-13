@@ -17,6 +17,8 @@
     "node": ">=18"
   },
   "dependencies": {
-    "multer": "2.5.0"
+    "multer": "2.5.0",
+    "bcryptjs": "2.4.3",
+    "jsonwebtoken": "8.5.1"
   }
 }

@@ -4,25 +4,29 @@
       "id": 1,
       "nome": "Anthony",
       "email": "Anthony@gmail.com",
-      "password": "$2a$10$aqx4./G7mHliJ61DvPIOp.bmvjm7Sf7yWOuQm2hWEAXyd1KLWZY6G"
+      "password": "$2a$10$RUSfZt/jvIb7Vq3cHva92uS8IZPMx7nf9zqV2fApQ3a4r0rh0UL4e",
+      "perfil": "leitor"
     },
     {
       "id": 2,
       "nome": "Vinicius",
       "email": "Vinicius@gmail.com",
-      "password": "$2b$10$R80MiUv08.HnREa10dpWUOzKn7djpV69TTxYhGKRqQ/O9FM6qxJQW"
+      "password": "$2a$10$9.ntrcoJ5Lc5tY2OKsRub.PztK4tfQu9KIlziwupRg9J803Gd6.6y",
+      "perfil": "autor"
     },
     {
       "id": 3,
       "nome": "Emilli",
       "email": "Emilli@gmail.com",
-      "password": "$2b$10$r5K9I0sE8noZjbioIehGMOJlGGBwRS1s3uYm62v7j9tN5hC2SLP2a"
+      "password": "$2a$10$RUSfZt/jvIb7Vq3cHva92uS8IZPMx7nf9zqV2fApQ3a4r0rh0UL4e",
+      "perfil": "leitor"
     },
     {
       "id": 4,
       "nome": "Beatriz",
       "email": "Beatriz@gmail.com",
-      "password": "$2b$10$OtLRAHfxsEBcH1uwremZYeZwikZqibWDQX7pMz70cRBMHMhei9.yq"
+      "password": "$2a$10$RUSfZt/jvIb7Vq3cHva92uS8IZPMx7nf9zqV2fApQ3a4r0rh0UL4e",
+      "perfil": "leitor"
     }
   ],
   "categorias": [
@@ -60,6 +64,11 @@
       "id": 7,
       "nome": "Não ficção",
       "identificador": "nao-ficcao"
+    },
+    {
+      "id": 8,
+      "nome": "Suspense",
+      "identificador": "suspense"
     }
   ],
   "produtos": [
@@ -69,27 +78,25 @@
       "autor": "Lucas Mendes",
       "generoId": 1,
       "nota": 4.7,
-      "incluidoNaAssinatura": true,
-      "precoAssinatura": null,
-      "precoAvulso": 24.50,
+      "precoAvulso": 24.5,
       "imagem": "/images/oque-fica-depois-da-chuva.jpg",
       "ativo": true,
       "descricaoCurta": "Uma travessia por dentro e por fora, em que cada passo recomeça depois da tempestade. Clara Azevedo escreve um romance sobre perdas, recomeços e a coragem de seguir em frente.",
-      "descricaoLonga": "O que fica depois da chuva acompanha um caminhante que deixa a rotina para trás e enfrenta uma estrada de montanha em busca de respostas. Entre paisagens enevoadas e encontros inesperados, o livro fala sobre luto, esperança e a forma como o tempo reorganiza o que sentimos."
+      "descricaoLonga": "O que fica depois da chuva acompanha um caminhante que deixa a rotina para trás e enfrenta uma estrada de montanha em busca de respostas. Entre paisagens enevoadas e encontros inesperados, o livro fala sobre luto, esperança e a forma como o tempo reorganiza o que sentimos.",
+      "autorId": 2
     },
     {
       "id": 2,
       "titulo": "A casa das marés",
       "autor": "Teresa Vasconcelos",
       "generoId": 2,
-      "nota": 5.0,
-      "incluidoNaAssinatura": false,
-      "precoAssinatura": null,
-      "precoAvulso": 32.90,
+      "nota": 5,
+      "precoAvulso": 32.9,
       "imagem": "/images/a-casa-das-mares.jpg",
       "ativo": true,
       "descricaoCurta": "Uma história sobre pertencimento, memória e o silêncio que resta entre as paredes. Helena Duarte constrói um romance contemporâneo que acompanha a busca por um lugar próprio e a forma como o passado continua presente nas pequenas rotinas do cotidiano.",
-      "descricaoLonga": "A casa das marés é uma narrativa que acompanha a busca por um lugar próprio, a reconstrução de memórias e a forma como o silêncio pode se tornar um personagem central da história. O livro explora a relação entre o mar, a cidade e a intimidade, criando um clima contemporâneo e reflexivo."
+      "descricaoLonga": "A casa das marés é uma narrativa que acompanha a busca por um lugar próprio, a reconstrução de memórias e a forma como o silêncio pode se tornar um personagem central da história. O livro explora a relação entre o mar, a cidade e a intimidade, criando um clima contemporâneo e reflexivo.",
+      "autorId": 2
     },
     {
       "id": 3,
@@ -97,13 +104,12 @@
       "autor": "Alice Reis",
       "generoId": 5,
       "nota": 4.3,
-      "incluidoNaAssinatura": true,
-      "precoAssinatura": null,
-      "precoAvulso": 19.90,
+      "precoAvulso": 19.9,
       "imagem": "/images/o-pequeno-atlas-do-silencio.jpg",
       "ativo": true,
       "descricaoCurta": "Poemas que mapeiam os lugares onde a palavra desaparece. Rafael Nascimento transforma o silêncio em território para ser explorado, um verso de cada vez.",
-      "descricaoLonga": "Pequeno atlas do silêncio reúne poemas curtos organizados como as páginas de um mapa: costas, montanhas, mares e fronteiras de uma geografia íntima. É uma leitura para fazer devagar, voltando aos mesmos versos em momentos diferentes."
+      "descricaoLonga": "Pequeno atlas do silêncio reúne poemas curtos organizados como as páginas de um mapa: costas, montanhas, mares e fronteiras de uma geografia íntima. É uma leitura para fazer devagar, voltando aos mesmos versos em momentos diferentes.",
+      "autorId": 2
     },
     {
       "id": 4,
@@ -111,13 +117,12 @@
       "autor": "Maria Helena Souza",
       "generoId": 6,
       "nota": 4.8,
-      "incluidoNaAssinatura": true,
-      "precoAssinatura": null,
       "precoAvulso": 22.9,
       "imagem": "/images/a-cidade-que-dorme-em-mim.jpg",
       "ativo": true,
       "descricaoCurta": "Contos sobre quem carrega uma cidade inteira por dentro. Beatriz Monteiro retrata a vida urbana à noite, entre luzes acesas, solidão e vontade de pertencer.",
-      "descricaoLonga": "A cidade que dorme em mim reúne histórias que se passam depois que o expediente acaba e as ruas esvaziam. Os personagens atravessam madrugadas, janelas iluminadas e lembranças que insistem em voltar, num retrato sensível da vida nas grandes cidades."
+      "descricaoLonga": "A cidade que dorme em mim reúne histórias que se passam depois que o expediente acaba e as ruas esvaziam. Os personagens atravessam madrugadas, janelas iluminadas e lembranças que insistem em voltar, num retrato sensível da vida nas grandes cidades.",
+      "autorId": 2
     },
     {
       "id": 5,
@@ -125,13 +130,25 @@
       "autor": "Gabriel de Alcântara",
       "generoId": 3,
       "nota": 4.8,
-      "incluidoNaAssinatura": false,
-      "precoAssinatura": null,
       "precoAvulso": 29.9,
       "imagem": "/images/onde-o-tempo-cria-raizes.jpg",
       "ativo": true,
       "descricaoCurta": "Uma fantasia em que o tempo tem raízes, engrenagens e memória. Lucas Moreira cria um mundo onde cada segundo deixado para trás volta a crescer.",
-      "descricaoLonga": "Em Onde o tempo cria raízes, uma floresta antiga guarda relógios, ampulhetas e segredos de quem tentou parar o tempo. Entre criaturas luminosas e mapas que mudam de lugar, a história convida a pensar no que escolhemos deixar crescer."
+      "descricaoLonga": "Em Onde o tempo cria raízes, uma floresta antiga guarda relógios, ampulhetas e segredos de quem tentou parar o tempo. Entre criaturas luminosas e mapas que mudam de lugar, a história convida a pensar no que escolhemos deixar crescer.",
+      "autorId": 2
+    },
+    {
+      "titulo": "Onde moram os dias perdidos",
+      "autor": "Vinicius Souza",
+      "generoId": 5,
+      "precoAvulso": 29.9,
+      "nota": 0,
+      "autorId": 2,
+      "imagem": "/images/books/uploads/1360eb3b-14dc-426d-8ba4-35370728acd8.png",
+      "ativo": true,
+      "descricaoCurta": "Entre lembranças esquecidas, dias que passaram depressa e caminhos que nunca foram percorridos, existe um lugar onde tudo aquilo que perdemos continua vivendo. Uma história sobre o tempo, as escolhas e as pequenas coisas que fazem a vida valer a pena.",
+      "descricaoLonga": "Onde Moram os Dias Perdidos é uma história sobre amadurecimento, memórias e relações humanas. Uma narrativa sensível sobre os caminhos que escolhemos, as oportunidades que deixamos passar e a beleza escondida nos momentos mais simples. Afinal, talvez os dias perdidos nunca tenham ido embora — talvez apenas tenham encontrado outro lugar para morar.",
+      "id": 6
     }
   ],
   "avaliacoes": [
@@ -161,6 +178,13 @@
       "nota": 9.6,
       "comentario": "Fantasia muito original, com uma construção de mundo sólida.",
       "criadoEm": "2026-11-06T12:00:00.000Z"
+    }
+  ],
+  "favoritos": [
+    {
+      "userId": 1,
+      "livroId": 1,
+      "id": 1
     }
   ]
 }

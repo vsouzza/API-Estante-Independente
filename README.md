@@ -1,6 +1,6 @@
-# Bolos do Jacquin API
+# Estante Independente API
 
-API de prática com `json-server` e `json-server-auth`, baseada nas telas do projeto React `bolos-do-jacquin-react`. Os dados ficam em um arquivo JSON local.
+API de prática com `json-server` e `json-server-auth` para o projeto React **Estante Independente**. Os dados ficam em um arquivo JSON local (`db.json`).
 
 ## Iniciar
 
@@ -11,128 +11,115 @@ npm install
 npm run dev
 ```
 
-Base: `http://localhost:3000`. Para restaurar os exemplos, pare o servidor e execute `npm run reset`. O arquivo `db.json` recebe as alterações feitas pela API; `db.seed.json` guarda os dados iniciais.
+Base: `http://localhost:3000`. Para restaurar os dados de exemplo, pare o servidor e execute `npm run reset` (copia `db.seed.json` para `db.json`). Livros enviados pelo formulário ficam em `public/images/books/uploads/`; o `reset` não apaga esses arquivos.
+
+Outros comandos: `npm test` (testes da API) e `npm run check:data` (valida o `db.seed.json`).
 
 ## Recursos e campos
 
 | Recurso | Campos |
 | --- | --- |
-| `users` | `id`, `nome`, `email`, `password` |
-| `categorias` | `id`, `nome`, `identificador`, `imagem` (opcional) |
-| `produtos` | `id`, `nome`, `descricaoCurta`, `descricaoLonga`, `precoPorKg`, `ativo`, `imagem`, `categoriaIds` |
-| `avaliacoes` | `id`, `produtoId`, `userId`, `nomeAutor`, `nota`, `comentario`, `criadoEm` |
+| `users` | `id`, `nome`, `email`, `password`, `perfil` (`"leitor"` ou `"autor"`) |
+| `categorias` | `id`, `nome`, `identificador` |
+| `produtos` | `id`, `titulo`, `autor`, `generoId`, `nota`, `precoAvulso`, `imagem`, `ativo`, `descricaoCurta`, `descricaoLonga` |
+| `favoritos` | `id`, `userId`, `livroId` (livros favoritados por cada leitor) |
+| `avaliacoes` | `id`, `livroId`, `userId`, `nomeAutor`, `nota`, `comentario`, `criadoEm` |
 
-`categoriaIds` é uma lista de IDs. Assim, um produto pode ter várias categorias, e uma categoria pode aparecer em vários produtos. `nota` vai de **0 a 10** e aceita decimais. O nome do autor fica copiado em `nomeAutor` para ser exibido publicamente; `userId` identifica quem pode editar a avaliação.
+`generoId` é o `id` de uma categoria. `nota` vai de 0 a 10; livros novos começam com `0`.
 
-As fotos dos seis produtos e das três coleções principais vieram do projeto React. Os preços e os textos adicionais são exemplos para a aula. A média e a quantidade de avaliações devem ser calculadas pelo front-end a partir de `avaliacoes`.
+## Contas de exemplo e perfis
 
-### Exceções exigidas pelo pacote de autenticação
+| Nome | E-mail | Perfil |
+| --- | --- | --- |
+| Anthony | `Anthony@gmail.com` | leitor |
+| Vinicius | `Vinicius@gmail.com` | **autor** |
+| Emilli | `Emilli@gmail.com` | leitor |
+| Beatriz | `Beatriz@gmail.com` | leitor |
 
-O `json-server-auth` usa a coleção **`users`**, os campos **`email`** e **`password`** para cadastro/login e **`userId`** para verificar o dono de uma avaliação. `id` é a chave padrão do `json-server`. Essas chaves técnicas permanecem em inglês para preservar o funcionamento da autenticação; os demais nomes da API estão em português.
+As senhas ficam criptografadas no `db.json`. O `POST /login` devolve `accessToken` e `user` (com `perfil`), o que permite ao front saber se quem entrou é leitor ou autor.
 
-## Login e cadastro
+Regras do campo `perfil`:
 
-Contas de exemplo:
+- contas criadas por `POST /register` sempre nascem como `leitor`, mesmo que o corpo peça `autor`;
+- ninguém altera o próprio `perfil` por `PUT`/`PATCH /users/:id`;
+- para tornar alguém autor, edite o `perfil` direto no `db.json` (com o servidor parado).
 
-| E-mail | Senha |
-| --- | --- |
-| `juliana@example.com` | `senha123` |
-| `ana@example.com` | `senha456` |
-
-```http
-POST /login
-Content-Type: application/json
-
-{"email":"juliana@example.com","password":"senha123"}
-```
-
-O login retorna `accessToken` e `user`. Para criar uma conta:
-
-```http
-POST /register
-Content-Type: application/json
-
-{"nome":"Novo Aluno","email":"aluno@example.com","password":"senha123"}
-```
-
-Envie `Authorization: Bearer SEU_TOKEN` para escrever nas rotas protegidas. O token expira em uma hora. As senhas de exemplo estão criptografadas no JSON; não use senhas pessoais nesta API.
-
-## Rotas e permissões
+## Permissões
 
 | Recurso | Leitura | Escrita |
 | --- | --- | --- |
-| `/produtos` | pública | usuário autenticado |
+| `/produtos` | pública | **somente autor** logado: cadastrar, editar e excluir (`403` para leitor, `401` sem login) |
+| `/favoritos` | só os do próprio leitor | **somente leitor** logado (autor recebe `403`) |
 | `/categorias` | pública | usuário autenticado |
-| `/avaliacoes` | pública | autor da avaliação |
-| `/users/:id` | próprio usuário | próprio usuário |
+| `/avaliacoes` | pública | autor da avaliação (`userId`) |
+| `/users/:id` | o próprio usuário | o próprio usuário |
 
-Exemplos de consulta:
+Envie `Authorization: Bearer SEU_TOKEN` nas rotas protegidas. O token expira em uma hora.
 
-```text
-GET /produtos?ativo=true
-GET /produtos/2
-GET /categorias
-GET /avaliacoes?produtoId=2
-GET /produtos/2?_embed=avaliacoes
-GET /produtos?q=chocolate
-GET /produtos?_sort=precoPorKg&_order=asc
-```
+## Cadastrar livro (`POST /produtos`)
 
-Criar um produto com o caminho de uma imagem que já existe, após o login:
+Requer um autor logado. Envie `multipart/form-data` com todos os campos abaixo, mais o arquivo no campo **`imagem`**:
 
-```http
-POST /produtos
-Authorization: Bearer SEU_TOKEN
-Content-Type: application/json
+| Campo | Regra |
+| --- | --- |
+| `titulo` | texto, até 150 caracteres |
+| `autor` | texto, até 100 caracteres |
+| `generoId` | `id` de uma categoria existente |
+| `precoAvulso` | número maior ou igual a zero |
+| `descricaoCurta` | texto, até 400 caracteres |
+| `descricaoLonga` | texto, até 3000 caracteres |
+| `imagem` | PNG, JPEG, WebP ou GIF de até 5 MB |
 
-{"nome":"Novo Bolo","descricaoCurta":"Descrição para o card","descricaoLonga":"Descrição para o detalhe","precoPorKg":120,"ativo":true,"imagem":"/images/products/opera_eternelle.png","categoriaIds":[1,5]}
-```
-
-Criar uma avaliação após o login:
-
-```http
-POST /avaliacoes
-Authorization: Bearer SEU_TOKEN
-Content-Type: application/json
-
-{"produtoId":2,"userId":1,"nomeAutor":"Juliana Mendes","nota":9.5,"comentario":"Muito bom!","criadoEm":"2026-11-10T12:00:00.000Z"}
-```
-
-Use em `userId` o `id` retornado pelo login. O `json-server-auth` controla o acesso. Para o envio em JSON, o `json-server` não valida se os IDs relacionados existem nem os limites de nota/preço. O envio com arquivo valida os campos do produto e as categorias. `npm run check:data` valida os exemplos iniciais.
-
-## Imagens e integração com o React
-
-`POST /produtos` também aceita `multipart/form-data`. Envie o arquivo no campo **`imagem`** e os demais campos como texto. `categoriaIds` deve ser um array em formato JSON, por exemplo `[1,5]`. O servidor salva a imagem em `public/images/products/uploads/`, define `imagem` no produto e retorna o produto criado com status `201`.
+Opcional: `ativo` (`false` para esconder o livro; o padrão é `true`). A `nota` não é aceita: o servidor sempre grava `0`.
 
 ```ts
 const dados = new FormData();
-dados.append('nome', 'Novo Bolo');
-dados.append('descricaoCurta', 'Descrição para o card');
-dados.append('descricaoLonga', 'Descrição para o detalhe');
-dados.append('precoPorKg', '120');
-dados.append('ativo', 'true');
-dados.append('categoriaIds', JSON.stringify([1, 5]));
-dados.append('imagem', arquivoSelecionado); // File do input
+dados.append('titulo', 'Novo Livro');
+dados.append('autor', 'Nome da Autora');
+dados.append('generoId', '1');
+dados.append('precoAvulso', '29.9');
+dados.append('descricaoCurta', 'Texto para o card');
+dados.append('descricaoLonga', 'Texto para a página do livro');
+dados.append('imagem', arquivoSelecionado); // File
 
 const resposta = await fetch('http://localhost:3000/produtos', {
   method: 'POST',
   headers: { Authorization: `Bearer ${token}` },
-  body: dados,
+  body: dados, // não defina Content-Type: o navegador inclui o boundary
 });
-const produto = await resposta.json();
 ```
 
-Não defina o cabeçalho `Content-Type` manualmente nesse `fetch`; o navegador adiciona o limite multipart necessário. São aceitos PNG, JPEG, WebP e GIF de até **5 MB**. Respostas possíveis: `400` para campos inválidos, `401` sem login, `413` para arquivo grande e `415` para arquivo que não é uma imagem aceita. A URL resultante será semelhante a `http://localhost:3000/images/products/uploads/ID.png`.
+O servidor salva a imagem em `public/images/books/uploads/` e responde `201` com o livro criado (`imagem` fica como `/images/books/uploads/ID.ext`). Erros: `400` campo inválido ou imagem ausente, `401` sem login, `403` usuário não é autor, `413` arquivo acima de 5 MB, `415` arquivo que não é imagem aceita.
 
-O formulário React existente ainda precisa ser conectado a esse endpoint. `npm run reset` restaura o JSON, mas não apaga arquivos enviados anteriormente.
+## Editar livro (`PATCH /produtos/:id`)
 
-O React analisado ainda mostra conteúdo fixo. Para a integração, busque `produtos` e `categorias` e use `categoriaIds` para exibir os nomes das categorias. Para a média e a quantidade de avaliações, busque `avaliacoes?produtoId=ID` e calcule no cliente:
+Também exige um autor logado e usa `multipart/form-data` com os mesmos campos do cadastro. O arquivo `imagem` é **opcional**: sem ele a capa continua a mesma; com ele, a capa antiga enviada pelo formulário é apagada. Responde `200` com o livro atualizado (`404` se não existir).
 
-```ts
-const quantidade = avaliacoes.length;
-const media = quantidade
-  ? avaliacoes.reduce((soma, avaliacao) => soma + avaliacao.nota, 0) / quantidade
-  : null;
+## Excluir livro (`DELETE /produtos/:id`)
+
+Exige um autor logado **e que seja o dono do livro**: cada livro guarda o `autorId` de quem o cadastrou (definido pela API, nunca pelo corpo da requisição) e outro autor recebe `403`. Remove o livro, as avaliações e os favoritos dele e a capa enviada pelo formulário (as capas de exemplo nunca são apagadas). Responde `200` ou `404`.
+
+## Favoritos
+
+Somente leitores favoritam livros. Cada leitor enxerga e altera apenas os próprios favoritos.
+
+| Chamada | Resultado |
+| --- | --- |
+| `GET /favoritos` | lista os favoritos de quem está logado |
+| `POST /favoritos` com `{ "livroId": 2 }` | `201` ao criar; `200` se já era favorito; `400` se o livro não existe; `403` para autor |
+| `DELETE /favoritos/:id` | remove um favorito seu (`404` se não for seu) |
+
+O `/db` (que mostraria o banco inteiro, com os hashes das senhas) responde `403`.
+
+## Consultas úteis
+
+```text
+GET /produtos
+GET /produtos/2
+GET /produtos?generoId=1
+GET /categorias
+GET /avaliacoes?livroId=2
+GET /produtos/2?_embed=avaliacoes
 ```
 
 As versões das dependências estão fixadas para manter a compatibilidade do `json-server-auth` com o `json-server` 0.x. Este projeto é um mock para aula, com dados compartilhados por todos que usam a mesma instância.
